@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HTMLとCSSを見て、試して、コードで覚えるインタラクティブガイド">
+  <title>HTML & CSS 図鑑｜見て・試して・覚える</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span> HTML & CSS <span class="brand-sub">VISUAL GUIDE</span></a>
+    <div class="top-actions"><span class="status-dot"></span> ブラウザで試せるコード図鑑</div>
+  </header>
+  <div class="layout" id="top">
+    <aside class="sidebar">
+      <div class="side-label">GUIDE MENU</div>
+      <a class="side-link active" href="#welcome">はじめに</a>
+      <a class="side-link" href="23.html">htmlへ移動する</a>
+      <a class="side-link" href="#how">使い方・基本のしくみ</a>
+      <div class="side-label">HTML</div>
+      <a class="side-link" href="#html-basic">文章・見出し</a>
+      <a class="side-link" href="#html-layout">ページの構造</a>
+      <a class="side-link" href="#html-media">リンク・画像・メディア</a>
+      <a class="side-link" href="#html-list">リスト・表</a>
+      <a class="side-link" href="#html-form">入力フォーム</a>
+      <a class="side-link" href="#html-other">その他の要素</a>
+      <div class="side-label">CSS</div>
+      <a class="side-link" href="#css-start">CSSの基本</a>
+      <a class="side-link" href="#css-text">文字・色</a>
+      <a class="side-link" href="#css-box">ボックス・余白</a>
+      <a class="side-link" href="#css-border">線・角丸・影</a>
+      <a class="side-link" href="#css-layout">配置・レイアウト</a>
+      <a class="side-link" href="#css-flex">Flexbox</a>
+      <a class="side-link" href="#css-grid">Grid</a>
+      <a class="side-link" href="#css-background">背景</a>
+      <a class="side-link" href="#css-motion">動き・変化</a>
+      <a class="side-link" href="#css-responsive">スマホ対応</a>
+      <a class="side-link" href="#css-selector">セレクタ・疑似クラス</a>
+      <div class="side-label">PRACTICE</div>
+      <a class="side-link" href="#playground">お試しエリア</a>
+      <a class="side-link" href="#template">基本テンプレート</a>
+      <div class="side-note">ヒント：気になる項目を押すと、その場所へ移動するよ。</div>
+    </aside>
+
+    <main class="main">
+      <section class="hero" id="welcome">
+        <div class="eyebrow">LEARN BY SEEING</div>
+        <h1>見て、試して、<br><span>HTML & CSS</span> を覚えよう。</h1>
+        <p>コードが画面のどこに効いているのか、目で見て理解するためのガイドです。見本を触って、コードを読んで、自分のページに使ってみよう。</p>
+        <div class="hero-tags"><span>HTML = 内容・構造</span><span>CSS = 見た目・配置</span><span>Chromeで確認</span></div>
+        <a class="primary-link" href="#how">まずは使い方を見る ↓</a>
+      </section>
+
+      <section class="section" id="how">
+        <div class="section-head"><span class="section-number">00</span><div><p class="kicker">FIRST STEP</p><h2>まずは、HTMLとCSSの役割</h2></div></div>
+        <div class="concept-grid">
+          <article class="concept-card html-card"><div class="concept-icon">&lt;H&gt;</div><h3>HTML</h3><p>ページに何があるかを決める。見出し、文章、画像、ボタン、入力欄など。</p><pre><code>&lt;h1&gt;こんにちは！&lt;/h1&gt;
+&lt;p&gt;これは文章です。&lt;/p&gt;</code></pre></article>
+          <article class="concept-card css-card"><div class="concept-icon">✳</div><h3>CSS</h3><p>それをどう見せるかを決める。色、大きさ、余白、並び方、動きなど。</p><pre><code>h1 {
+  color: royalblue;
+  font-size: 32px;
+}</code></pre></article>
+        </div>
+        <div class="tip"><strong>大事！</strong> HTMLとCSSは別ファイルに分けるのがおすすめ。このガイドも <code>index.html</code> と <code>style.css</code> の2つでできています。</div>
+        <h3 class="subheading">このガイドの見方</h3>
+        <div class="mini-steps"><div><b>01</b><strong>見本を見る</strong><span>まず完成形を確認。</span></div><div><b>02</b><strong>コードを読む</strong><span>どのタグ・プロパティか確認。</span></div><div><b>03</b><strong>自分で試す</strong><span>下のお試しエリアで変更。</span></div></div>
+      </section>
+
+      <section class="section" id="html-basic">
+        <div class="section-head"><span class="section-number">01</span><div><p class="kicker">HTML ELEMENTS</p><h2>文章・見出し</h2></div></div>
+        <p class="lead">文章の意味やまとまりをHTMLタグで表します。タグは基本的に <code>&lt;開始タグ&gt;内容&lt;/終了タグ&gt;</code> の形です。</p>
+        <div class="demo-grid">
+          <article class="demo"><div class="demo-preview"><h1 class="sample-h1">大見出し h1</h1><h2 class="sample-h2">中見出し h2</h2><h3 class="sample-h3">小見出し h3</h3><p>これは段落を表す p タグです。</p><p>文章の途中で<br>改行したいときは br。</p></div><div class="demo-info"><h3>見出し・段落</h3><p>見出しは h1〜h6。数字が小さいほど大きな階層。pは段落、brは改行。</p><pre><code>&lt;h1&gt;大見出し&lt;/h1&gt;
+&lt;h2&gt;中見出し&lt;/h2&gt;
+&lt;h3&gt;小見出し&lt;/h3&gt;
+&lt;p&gt;段落の文章です。&lt;/p&gt;
+文章を&lt;br&gt;改行する</code></pre></div></article>
+          <article class="demo"><div class="demo-preview"><p>普通の文章の中で <strong>strong（重要）</strong>、<em>em（強調）</em>、<mark>mark（マーカー）</mark>、<small>small（小さめ）</small> が使えます。</p><p><del>取り消し線</del> / <ins>追加された文章</ins> / <code>コード表記</code></p><blockquote>これは blockquote。引用文を目立たせます。</blockquote></div><div class="demo-info"><h3>文章の意味・装飾</h3><p>見た目だけでなく、文章の意味を伝えるタグもあります。</p><pre><code>&lt;strong&gt;重要&lt;/strong&gt;
+&lt;em&gt;強調&lt;/em&gt;
+&lt;mark&gt;マーカー&lt;/mark&gt;
+&lt;small&gt;注釈&lt;/small&gt;
+&lt;del&gt;削除&lt;/del&gt;
+&lt;blockquote&gt;引用&lt;/blockquote&gt;</code></pre></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="html-layout">
+        <div class="section-head"><span class="section-number">02</span><div><p class="kicker">HTML STRUCTURE</p><h2>ページの構造</h2></div></div>
+        <p class="lead">ページを大きなエリアに分けるタグ。divは汎用の箱、ほかは役割がはっきりした箱です。</p>
+        <div class="structure-visual"><div class="sv-header">header｜ページ上部・ロゴなど</div><div class="sv-nav">nav｜ナビゲーション</div><div class="sv-row"><div class="sv-main">main｜メインコンテンツ<div class="sv-article">article｜独立した記事</div><div class="sv-section">section｜テーマごとのまとまり</div></div><div class="sv-aside">aside｜補足・サイドバー</div></div><div class="sv-footer">footer｜ページ下部</div></div>
+        <div class="tag-cloud"><span>header</span><span>nav</span><span>main</span><span>section</span><span>article</span><span>aside</span><span>footer</span><span>div</span><span>span</span></div>
+        <pre><code>&lt;header&gt;ページ上部&lt;/header&gt;
+&lt;nav&gt;メニュー&lt;/nav&gt;
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;見出し&lt;/h2&gt;
+    &lt;p&gt;内容&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;aside&gt;補足情報&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;ページ下部&lt;/footer&gt;</code></pre>
+        <div class="tip"><strong>div と span の違い：</strong> divは大きなまとまりを作る箱。spanは文章の一部分だけを囲む小さな箱。どちらも、それ自体に特別な意味はありません。</div>
+      </section>
+
+      <section class="section" id="html-media">
+        <div class="section-head"><span class="section-number">03</span><div><p class="kicker">HTML ELEMENTS</p><h2>リンク・画像・メディア</h2></div></div>
+        <div class="demo-grid">
+          <article class="demo"><div class="demo-preview"><a href="#playground">ページ内リンクの例</a><p><button class="sample-button" type="button">button ボタン</button></p></div><div class="demo-info"><h3>a / button</h3><p>aは別ページやページ内へ移動。buttonは操作を実行するボタン。</p><pre><code>&lt;a href="about.html"&gt;詳しく見る&lt;/a&gt;
+&lt;button type="button"&gt;
+  押してみて
+&lt;/button&gt;</code></pre></div></article>
+          <article class="demo"><div class="demo-preview"><div class="image-placeholder"><span>画像の表示例</span><small>ここに画像が入る</small></div></div><div class="demo-info"><h3>img</h3><p>画像を表示。srcに画像の場所、altに画像の説明を書く。</p><pre><code>&lt;img src="images/cat.jpg"
+     alt="座っている猫"&gt;</code></pre></div></article>
+          <article class="demo"><div class="demo-preview"><audio controls></audio><p class="muted">audio：音声プレイヤー</p><video class="sample-video" controls></video><p class="muted">video：動画プレイヤー</p></div><div class="demo-info"><h3>audio / video</h3><p>音声や動画をページに埋め込む。controlsで再生操作を表示。</p><pre><code>&lt;audio controls src="music.mp3"&gt;
+&lt;/audio&gt;
+
+&lt;video controls
+       src="movie.mp4"&gt;
+&lt;/video&gt;</code></pre></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="html-list">
+        <div class="section-head"><span class="section-number">04</span><div><p class="kicker">HTML ELEMENTS</p><h2>リスト・表</h2></div></div>
+        <div class="demo-grid">
+          <article class="demo"><div class="demo-preview"><strong>順番なし ul</strong><ul><li>りんご</li><li>みかん</li><li>ぶどう</li></ul><strong>順番あり ol</strong><ol><li>材料を用意</li><li>混ぜる</li><li>完成！</li></ol></div><div class="demo-info"><h3>ul / ol / li</h3><p>ulは箇条書き、olは番号付き、liは各項目。</p><pre><code>&lt;ul&gt;
+  &lt;li&gt;りんご&lt;/li&gt;
+  &lt;li&gt;みかん&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;最初&lt;/li&gt;
+  &lt;li&gt;次&lt;/li&gt;
+&lt;/ol&gt;</code></pre></div></article>
+          <article class="demo"><div class="demo-preview"><table class="sample-table"><thead><tr><th>名前</th><th>種類</th></tr></thead><tbody><tr><td>HTML</td><td>構造</td></tr><tr><td>CSS</td><td>装飾</td></tr></tbody></table></div><div class="demo-info"><h3>table</h3><p>表を作る。trは行、thは見出しセル、tdは通常セル。</p><pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;名前&lt;/th&gt;
+    &lt;th&gt;種類&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;HTML&lt;/td&gt;
+    &lt;td&gt;構造&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="html-form">
+        <div class="section-head"><span class="section-number">05</span><div><p class="kicker">HTML ELEMENTS</p><h2>入力フォーム</h2></div></div>
+        <div class="demo-grid">
+          <article class="demo"><div class="demo-preview form-preview"><label>名前 <input type="text" placeholder="例：さくら"></label><label>メール <input type="email" placeholder="name@example.com"></label><label>好きな色 <select><option>選んでね</option><option>青</option><option>ピンク</option></select></label><label>メッセージ <textarea placeholder="文章を入力"></textarea></label><label class="checkline"><input type="checkbox"> 内容を確認しました</label><button class="sample-button" type="button">送信ボタン（見本）</button></div><div class="demo-info"><h3>input / textarea / select</h3><p>ユーザーに文字や選択肢を入力してもらう要素。labelで項目名と入力欄を関連付けます。</p><pre><code>&lt;label&gt;名前
+  &lt;input type="text"
+         placeholder="名前を入力"&gt;
+&lt;/label&gt;
+
+&lt;textarea&gt;&lt;/textarea&gt;
+
+&lt;select&gt;
+  &lt;option&gt;青&lt;/option&gt;
+  &lt;option&gt;赤&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;input type="checkbox"&gt;</code></pre></div></article>
+          <article class="demo"><div class="demo-preview"><p><code>type</code>で入力の種類を変えられます。</p><div class="type-pills"><span>text</span><span>password</span><span>email</span><span>number</span><span>date</span><span>checkbox</span><span>radio</span><span>file</span><span>range</span><span>color</span></div></div><div class="demo-info"><h3>input の type 一覧</h3><pre><code>&lt;input type="text"&gt;
+&lt;input type="password"&gt;
+&lt;input type="email"&gt;
+&lt;input type="number"&gt;
+&lt;input type="date"&gt;
+&lt;input type="checkbox"&gt;
+&lt;input type="radio"&gt;
+&lt;input type="file"&gt;
+&lt;input type="range"&gt;
+&lt;input type="color"&gt;</code></pre></div></article>
+        </div>
+      </section>
+
+      <section class="section" id="html-other">
+        <div class="section-head"><span class="section-number">06</span><div><p class="kicker">HTML ELEMENTS</p><h2>その他、覚えておきたいタグ</h2></div></div>
+        <div class="reference-list">
+          <div><code>&lt;!-- コメント --&gt;</code><span>画面には表示されないメモ。</span></div>
+          <div><code>&lt;hr&gt;</code><span>話題の区切り線。</span></div>
+          <div><code>&lt;abbr title="..."&gt;</code><span>略語の説明。</span></div>
+          <div><code>&lt;time datetime="..."&gt;</code><span>日付・時刻を表す。</span></div>
+          <div><code>&lt;details&gt; / &lt;summary&gt;</code><span>クリックで開閉できる詳細欄。</span></div>
+          <div><code>&lt;figure&gt; / &lt;figcaption&gt;</code><span>図や画像と、その説明。</span></div>
+          <div><code>&lt;progress&gt;</code><span>進行状況を表示。</span></div>
+          <div><code>&lt;meter&gt;</code><span>範囲内の数値・割合を表示。</span></div>
+          <div><code>&lt;iframe&gt;</code><span>別ページなどを埋め込む。</span></div>
+          <div><code>&lt;script&gt;</code><span>JavaScriptを読み込む。</span></div>
+        </div>
+        <details class="native-details"><summary>details の動作見本（クリックして開く）</summary><p>この文章が開いた部分。JavaScriptなしでも開閉できます。</p></details>
+      </section>
+
+      <section class="section" id="css-start">
+        <div class="section-head"><span class="section-number">07</span><div><p class="kicker">CSS PROPERTIES</p><h2>CSSの基本</h2></div></div>
+        <p class="lead">CSSは「どの要素に」「どんな見た目を適用するか」を書きます。</p>
+        <pre class="big-code"><code>セレクタ {
+  プロパティ: 値;
+}</code></pre>
+        <div class="css-anatomy"><span class="an-selector">h1</span><span class="an-brace">{</span><span class="an-prop">color</span><span>:</span><span class="an-value"> tomato</span><span>;</span><span class="an-brace">}</span><small>セレクタ　　 プロパティ　 値</small></div>
+        <p class="lead">例：ページ内のすべてのh1を赤くする。</p>
+        <pre><code>h1 {
+  color: tomato;
+}</code></pre>
+        <div class="tip"><strong>HTMLとCSSをつなぐ方法：</strong> HTMLのhead内に <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> と書きます。hrefはCSSファイルの場所です。</div>
+      </section>
+
+      <section class="section" id="css-text">
+        <div class="section-head"><span class="section-number">08</span><div><p class="kicker">CSS PROPERTIES</p><h2>文字・色</h2></div></div>
+        <div class="property-grid">
+          <div class="property"><div class="prop-preview"><span style="font-size:25px">文字の大きさ</span></div><code>font-size</code><p>文字サイズ。例：16px、1.2rem</p></div>
+          <div class="property"><div class="prop-preview"><span style="font-weight:800">太い文字</span></div><code>font-weight</code><p>太さ。normal、bold、100〜900</p></div>
+          <div class="property"><div class="prop-preview"><span style="font-style:italic">斜体の文字</span></div><code>font-style</code><p>normal、italic</p></div>
+          <div class="property"><div class="prop-preview"><span style="text-decoration:underline">下線の文字</span></div><code>text-decoration</code><p>underline、line-through、none</p></div>
+          <div class="property"><div class="prop-preview" style="text-align:center">中央揃え</div><code>text-align</code><p>left、center、right、justify</p></div>
+          <div class="property"><div class="prop-preview" style="line-height:2">行間が<br>広い文章</div><code>line-height</code><p>行の高さ。例：1.5、2</p></div>
+          <div class="property"><div class="prop-preview" style="letter-spacing:4px">文字間隔</div><code>letter-spacing</code><p>文字と文字の間隔。</p></div>
+          <div class="property"><div class="prop-preview" style="color:#e15b75">文字の色</div><code>color</code><p>文字色。色名、#hex、rgb()など。</p></div>
+          <div class="property"><div class="prop-preview" style="text-transform:uppercase">hello world</div><code>text-transform</code><p>大文字・小文字の変換。</p></div>
+          <div class="property"><div class="prop-preview" style="overflow-wrap:anywhere">長い文字列を折り返す</div><code>overflow-wrap</code><p>長い単語の折り返し。</p></div>
+        </div>
+        <pre><code>p {
+  color: #333333;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.8;
+  text-align: left;
+  letter-spacing: 0.05em;
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-box">
+        <div class="section-head"><span class="section-number">09</span><div><p class="kicker">CSS PROPERTIES</p><h2>ボックス・余白・大きさ</h2></div></div>
+        <p class="lead">HTMLの要素は、基本的に四角い箱として扱われます。</p>
+        <div class="box-model"><div class="bm-margin"><span>margin｜外側の余白</span><div class="bm-border"><span>border｜境界線</span><div class="bm-padding"><span>padding｜内側の余白</span><div class="bm-content">content<br>中身</div></div></div></div></div>
+        <div class="property-grid">
+          <div class="property"><div class="prop-preview"><div class="size-demo">幅</div></div><code>width</code><p>横幅。px、%、vwなど。</p></div>
+          <div class="property"><div class="prop-preview"><div class="size-demo tall">高さ</div></div><code>height</code><p>高さ。px、%、vhなど。</p></div>
+          <div class="property"><div class="prop-preview"><div class="space-demo">外側に余白</div></div><code>margin</code><p>要素の外側の余白。</p></div>
+          <div class="property"><div class="prop-preview"><div class="space-demo padded">内側に余白</div></div><code>padding</code><p>要素の内側の余白。</p></div>
+          <div class="property"><div class="prop-preview"><div class="size-demo">最大幅</div></div><code>max-width</code><p>これ以上大きくならない幅。</p></div>
+          <div class="property"><div class="prop-preview"><div class="size-demo">最小幅</div></div><code>min-width</code><p>これより小さくならない幅。</p></div>
+          <div class="property"><div class="prop-preview"><div class="size-demo">box sizing</div></div><code>box-sizing</code><p>widthにpadding等を含めるか。</p></div>
+          <div class="property"><div class="prop-preview"><div class="size-demo">はみ出し</div></div><code>overflow</code><p>hidden、auto、scrollなど。</p></div>
+        </div>
+        <pre><code>.card {
+  width: 300px;
+  max-width: 100%;
+  padding: 24px;
+  margin: 20px auto;
+  box-sizing: border-box;
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-border">
+        <div class="section-head"><span class="section-number">10</span><div><p class="kicker">CSS PROPERTIES</p><h2>線・角丸・影</h2></div></div>
+        <div class="property-grid">
+          <div class="property"><div class="prop-preview"><div class="border-demo">border</div></div><code>border</code><p>線の太さ・種類・色。</p></div>
+          <div class="property"><div class="prop-preview"><div class="radius-demo">角丸</div></div><code>border-radius</code><p>角を丸くする。50%で円にも。</p></div>
+          <div class="property"><div class="prop-preview"><div class="shadow-demo">影</div></div><code>box-shadow</code><p>箱に影をつける。</p></div>
+          <div class="property"><div class="prop-preview"><div class="outline-demo">outline</div></div><code>outline</code><p>要素の外側に輪郭線。</p></div>
+          <div class="property"><div class="prop-preview"><div class="opacity-demo">半透明</div></div><code>opacity</code><p>透明度。0〜1。</p></div>
+          <div class="property"><div class="prop-preview"><div class="radius-demo circle">丸</div></div><code>border-radius: 50%</code><p>正方形なら円になる。</p></div>
+        </div>
+        <pre><code>.button {
+  border: 1px solid #333;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px #0002;
+  outline: none;
+  opacity: 1;
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-layout">
+        <div class="section-head"><span class="section-number">11</span><div><p class="kicker">CSS LAYOUT</p><h2>配置・レイアウト</h2></div></div>
+        <div class="property-grid">
+          <div class="property"><div class="prop-preview"><div class="display-demo"><i></i><i></i><i></i></div></div><code>display</code><p>表示方法。block、inline、flex、grid、none。</p></div>
+          <div class="property"><div class="prop-preview"><div class="position-demo">位置</div></div><code>position</code><p>static、relative、absolute、fixed、sticky。</p></div>
+          <div class="property"><div class="prop-preview"><div class="z-demo"><i>前</i><b>後</b></div></div><code>z-index</code><p>重なり順。position等と一緒に使う。</p></div>
+          <div class="property"><div class="prop-preview"><div class="center-demo">中央</div></div><code>place-items</code><p>Grid内の縦横の配置をまとめて指定。</p></div>
+          <div class="property"><div class="prop-preview"><div class="gap-demo"><i></i><i></i><i></i></div></div><code>gap</code><p>Flex/Gridの子要素同士の間隔。</p></div>
+          <div class="property"><div class="prop-preview"><div class="float-demo">画像 ↗ 文章が回り込む</div></div><code>float</code><p>要素の左右に文章を回り込ませる。</p></div>
+        </div>
+        <pre><code>.parent {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+
+.child {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-flex">
+        <div class="section-head"><span class="section-number">12</span><div><p class="kicker">CSS LAYOUT</p><h2>Flexbox｜横並び・縦並び</h2></div></div>
+        <p class="lead">親要素に <code>display: flex</code> を指定すると、子要素を並べやすくなります。</p>
+        <div class="flex-demo"><div class="flex-row"><span>1</span><span>2</span><span>3</span></div><small>display:flex / justify-content:space-between</small><div class="flex-column"><span>上</span><span>中</span><span>下</span></div><small>flex-direction:column</small></div>
+        <div class="reference-list">
+          <div><code>display: flex</code><span>Flexboxを有効にする。</span></div>
+          <div><code>flex-direction</code><span>row（横）/ column（縦）。</span></div>
+          <div><code>justify-content</code><span>主軸方向の配置。center、space-betweenなど。</span></div>
+          <div><code>align-items</code><span>交差軸方向の配置。center、start、stretchなど。</span></div>
+          <div><code>flex-wrap</code><span>折り返すか。wrap / nowrap。</span></div>
+          <div><code>gap</code><span>子要素同士の間隔。</span></div>
+          <div><code>flex</code><span>子要素の伸び方・縮み方・基準サイズ。</span></div>
+          <div><code>align-self</code><span>特定の子だけ配置を変える。</span></div>
+        </div>
+        <pre><code>.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-grid">
+        <div class="section-head"><span class="section-number">13</span><div><p class="kicker">CSS LAYOUT</p><h2>Grid｜格子状に並べる</h2></div></div>
+        <div class="grid-demo"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <p class="muted">3列×2行のサンプル。カード一覧やギャラリーに便利。</p>
+        <div class="reference-list">
+          <div><code>display: grid</code><span>Gridを有効にする。</span></div>
+          <div><code>grid-template-columns</code><span>列の数・幅。repeat(3, 1fr)など。</span></div>
+          <div><code>grid-template-rows</code><span>行の高さを指定。</span></div>
+          <div><code>grid-column</code><span>要素がまたぐ列の範囲。</span></div>
+          <div><code>grid-row</code><span>要素がまたぐ行の範囲。</span></div>
+          <div><code>gap</code><span>行・列の間隔。</span></div>
+          <div><code>place-items</code><span>各セル内での配置。</span></div>
+          <div><code>fr</code><span>余ったスペースを分ける単位。</span></div>
+        </div>
+        <pre><code>.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-background">
+        <div class="section-head"><span class="section-number">14</span><div><p class="kicker">CSS PROPERTIES</p><h2>背景</h2></div></div>
+        <div class="property-grid">
+          <div class="property"><div class="prop-preview"><div class="bg-color">単色</div></div><code>background-color</code><p>背景色。</p></div>
+          <div class="property"><div class="prop-preview"><div class="bg-gradient">グラデーション</div></div><code>background-image</code><p>画像やグラデーション。</p></div>
+          <div class="property"><div class="prop-preview"><div class="bg-size">サイズ</div></div><code>background-size</code><p>cover、contain、数値など。</p></div>
+          <div class="property"><div class="prop-preview"><div class="bg-position">位置</div></div><code>background-position</code><p>center、top、数値など。</p></div>
+          <div class="property"><div class="prop-preview"><div class="bg-repeat">繰り返し</div></div><code>background-repeat</code><p>repeat、no-repeatなど。</p></div>
+        </div>
+        <pre><code>.hero {
+  background-color: #f5e9ed;
+  background-image: linear-gradient(135deg, #f5e9ed, #dcecff);
+  background-size: cover;
+  background-position: center;
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-motion">
+        <div class="section-head"><span class="section-number">15</span><div><p class="kicker">CSS PROPERTIES</p><h2>動き・変化</h2></div></div>
+        <div class="motion-examples"><div><button class="hover-demo">マウスを乗せてね</button><code>:hover / transition</code></div><div><div class="move-demo">動くよ</div><code>@keyframes / animation</code></div></div>
+        <div class="reference-list">
+          <div><code>transition</code><span>色や大きさの変化をなめらかにする。</span></div>
+          <div><code>transform</code><span>移動、回転、拡大縮小。translate、rotate、scale。</span></div>
+          <div><code>animation</code><span>アニメーションを再生する。</span></div>
+          <div><code>@keyframes</code><span>アニメーションの途中経過を定義。</span></div>
+          <div><code>:hover</code><span>マウスが乗ったとき。</span></div>
+          <div><code>:focus</code><span>入力欄などにフォーカスしたとき。</span></div>
+        </div>
+        <pre><code>.button {
+  transition: transform .2s, background .2s;
+}
+.button:hover {
+  transform: translateY(-3px);
+  background: #333;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}</code></pre>
+      </section>
+
+      <section class="section" id="css-responsive">
+        <div class="section-head"><span class="section-number">16</span><div><p class="kicker">CSS RESPONSIVE</p><h2>スマホ対応・レスポンシブ</h2></div></div>
+        <p class="lead">画面幅に応じてCSSを切り替える仕組みがメディアクエリです。</p>
+        <div class="responsive-preview"><div class="rp-card">カード A</div><div class="rp-card">カード B</div><div class="rp-card">カード C</div></div>
+        <pre><code>/* 画面が600px以下のとき */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}</code></pre>
+        <div class="tip"><strong>よく使う考え方：</strong> width: 100%、max-width、flex-wrap、Gridのrepeat(auto-fit, minmax(...))などを組み合わせると、画面に合わせやすくなります。</div>
+      </section>
+
+      <section class="section" id="css-selector">
+        <div class="section-head"><span class="section-number">17</span><div><p class="kicker">CSS SELECTORS</p><h2>セレクタ・疑似クラス</h2></div></div>
+        <div class="reference-list">
+          <div><code>p</code><span>pタグすべて。</span></div>
+          <div><code>.class</code><span>class="class" が付いた要素。</span></div>
+          <div><code>#id</code><span>id="id" が付いた要素。</span></div>
+          <div><code>*</code><span>すべての要素。</span></div>
+          <div><code>.parent p</code><span>parentの中にあるp。</span></div>
+          <div><code>.parent &gt; p</code><span>parentの直下にあるp。</span></div>
+          <div><code>a:hover</code><span>マウスが乗ったリンク。</span></div>
+          <div><code>input:focus</code><span>選択中の入力欄。</span></div>
+          <div><code>li:first-child</code><span>最初の子要素。</span></div>
+          <div><code>li:last-child</code><span>最後の子要素。</span></div>
+          <div><code>li:nth-child(2)</code><span>2番目の子要素。</span></div>
+          <div><code>p::before / ::after</code><span>要素の前後に装飾を追加。</span></div>
+        </div>
+        <pre><code>/* classで指定 */
+.card { padding: 20px; }
+
+/* idで指定 */
+#main-title { color: tomato; }
+
+/* マウスが乗ったとき */
+a:hover { opacity: .7; }
+
+/* 最初の項目 */
+li:first-child { font-weight: bold; }</code></pre>
+      </section>
+
+      <section class="section playground-section" id="playground">
+        <div class="section-head"><span class="section-number">18</span><div><p class="kicker">TRY IT YOURSELF</p><h2>お試しエリア｜CSSを変えてみよう</h2></div></div>
+        <p class="lead">左の値を変えると、右の見本がリアルタイムで変化します。コードの意味を体感してみてね。</p>
+        <div class="playground">
+          <div class="controls">
+            <label>文字色 <input type="color" id="textColor" value="#493b55"></label>
+            <label>背景色 <input type="color" id="bgColor" value="#f5e9ed"></label>
+            <label>文字サイズ <input type="range" id="fontSize" min="14" max="40" value="24"><output id="fontOutput">24px</output></label>
+            <label>角丸 <input type="range" id="radius" min="0" max="60" value="18"><output id="radiusOutput">18px</output></label>
+            <label>内側の余白 <input type="range" id="padding" min="8" max="60" value="28"><output id="paddingOutput">28px</output></label>
+            <button id="resetPlayground" type="button" class="reset-button">初期状態に戻す</button>
+          </div>
+          <div class="preview-area"><span class="preview-label">LIVE PREVIEW</span><div class="live-card" id="liveCard"><div class="live-icon">✿</div><h3>ここが変わるよ！</h3><p>色・文字サイズ・角丸・余白を調整して、CSSの効果を確認しよう。</p><button type="button">サンプルボタン</button></div></div>
+        </div>
+        <div class="tip"><strong>裏側のコード：</strong> <code>color</code> は文字色、<code>background-color</code> は背景色、<code>font-size</code> は文字サイズ、<code>border-radius</code> は角丸、<code>padding</code> は内側の余白です。</div>
+      </section>
+
+      <section class="section" id="template">
+        <div class="section-head"><span class="section-number">19</span><div><p class="kicker">STARTER TEMPLATE</p><h2>これをコピーして自分のページを作ろう</h2></div></div>
+        <p class="lead">まずはこの2ファイルを同じフォルダに作ってください。HTMLが内容、CSSがデザインです。</p>
+        <h3 class="subheading">index.html</h3>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;はじめてのページ&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;私のウェブサイト&lt;/h1&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section&gt;
+      &lt;h2&gt;こんにちは！&lt;/h2&gt;
+      &lt;p&gt;ここに文章を書きます。&lt;/p&gt;
+      &lt;a href="#"&gt;リンク&lt;/a&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;© 2026 My Website&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <h3 class="subheading">style.css</h3>
+        <pre><code>/* ページ全体の基本設定 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* 上部 */
+header {
+  padding: 24px;
+  background: #f5e9ed;
+  text-align: center;
+}
+
+/* メインコンテンツ */
+main {
+  width: min(900px, 90%);
+  margin: 40px auto;
+}
+
+section {
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+}
+
+/* リンク */
+a {
+  color: #7655a5;
+}
+
+/* 下部 */
+footer {
+  padding: 24px;
+  text-align: center;
+  background: #f4f4f4;
+}</code></pre>
+        <div class="tip"><strong>Chromeで開く：</strong> index.htmlを保存して、ファイルをChromeにドラッグ＆ドロップするか、右クリックからChromeで開きます。CSSを変更したら保存してChromeを再読み込み。</div>
+      </section>
+
+      <footer class="page-footer"><strong>HTML & CSS VISUAL GUIDE</strong><p>まずは見て、少し変えて、違いを楽しもう。</p><a href="#top">↑ ページの先頭へ</a></footer>
+    </main>
+  </div>
+  <script>
+    const card = document.getElementById('liveCard');
+    const controls = {
+      textColor: document.getElementById('textColor'),
+      bgColor: document.getElementById('bgColor'),
+      fontSize: document.getElementById('fontSize'),
+      radius: document.getElementById('radius'),
+      padding: document.getElementById('padding')
+    };
+    function updatePreview() {
+      card.style.color = controls.textColor.value;
+      card.style.backgroundColor = controls.bgColor.value;
+      card.style.fontSize = controls.fontSize.value + 'px';
+      card.style.borderRadius = controls.radius.value + 'px';
+      card.style.padding = controls.padding.value + 'px';
+      document.getElementById('fontOutput').value = controls.fontSize.value + 'px';
+      document.getElementById('radiusOutput').value = controls.radius.value + 'px';
+      document.getElementById('paddingOutput').value = controls.padding.value + 'px';
+    }
+    Object.values(controls).forEach(input => input.addEventListener('input', updatePreview));
+    document.getElementById('resetPlayground').addEventListener('click', () => {
+      controls.textColor.value = '#493b55';
+      controls.bgColor.value = '#f5e9ed';
+      controls.fontSize.value = 24;
+      controls.radius.value = 18;
+      controls.padding.value = 28;
+      updatePreview();
+    });
+    const links = document.querySelectorAll('.side-link');
+    const sections = document.querySelectorAll('main section[id]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
